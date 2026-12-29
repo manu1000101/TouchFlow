@@ -13,7 +13,7 @@ Everything can be reassigned, per app, in the dashboard. See the [user guide](do
 
 ## Install
 
-Run `TouchFlow-Setup-1.0.1.exe`, which `build.ps1` creates in the `dist` folder (see [Build](#build)). It installs for the current user, needs no administrator rights, and includes the .NET runtime. The installer isn't code-signed, so Windows SmartScreen may ask you to confirm.
+**[Download TouchFlow 1.0.1](https://github.com/manu1000101/TouchFlow/releases/download/v1.0.1/TouchFlow-Setup-1.0.1.exe)** (54 MB) and run it, or see [all releases](https://github.com/manu1000101/TouchFlow/releases). It installs for the current user, needs no administrator rights, and includes the .NET runtime. The installer isn't code-signed, so Windows SmartScreen may ask you to confirm.
 
 Requires 64-bit Windows 10 (1809) or Windows 11. A precision trackpad is needed for gestures; without one, TouchFlow offers keyboard shortcuts instead.
 
