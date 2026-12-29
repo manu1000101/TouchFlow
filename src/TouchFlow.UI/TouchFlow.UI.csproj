@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TouchFlow</AssemblyName>
+    <RootNamespace>TouchFlow.UI</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\TouchFlow.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Description>TouchFlow - Your Trackpad. Your Control.</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);WFO0003;WFAC010</NoWarn>
+    <!-- Background utility: prefer a small footprint over throughput. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Windows Forms is only here for the tray icon; keep its names from clashing with WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="TouchFlow.Core.TouchAction" Alias="TouchAction" />
+    <Resource Include="Assets\TouchFlow.ico" /><Resource Include="Assets\Logo.png" />
+    <EmbeddedResource Include="Languages\*.json" LogicalName="TouchFlow.UI.Languages.%(Filename).json" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <ProjectReference Include="..\TouchFlow.Core\TouchFlow.Core.csproj" />
+    <ProjectReference Include="..\TouchFlow.GestureEngine\TouchFlow.GestureEngine.csproj" />
+    <ProjectReference Include="..\TouchFlow.SystemControls\TouchFlow.SystemControls.csproj" />
+    <ProjectReference Include="..\TouchFlow.MediaControls\TouchFlow.MediaControls.csproj" />
+    <ProjectReference Include="..\TouchFlow.AppSwitcher\TouchFlow.AppSwitcher.csproj" />
+    <ProjectReference Include="..\TouchFlow.Configuration\TouchFlow.Configuration.csproj" />
+    <ProjectReference Include="..\TouchFlow.Logging\TouchFlow.Logging.csproj" />
+  </ItemGroup>
+</Project>

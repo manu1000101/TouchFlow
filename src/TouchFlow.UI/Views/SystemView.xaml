@@ -1,0 +1,58 @@
+<UserControl x:Class="TouchFlow.UI.Views.SystemView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:TouchFlow.UI">
+    <StackPanel>
+        <TextBlock Style="{StaticResource Title}" Text="{ui:T 'System controls'}" Margin="0,0,0,18" />
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="16" /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <StackPanel>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel><TextBlock DockPanel.Dock="Right" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Text="{Binding Volume, StringFormat={}{0:0}%}" />
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE995;" Width="30" /><TextBlock Style="{StaticResource Heading}" Margin="0" VerticalAlignment="Center" Text="{ui:T 'Volume'}" /></DockPanel>
+                        <TextBlock Style="{StaticResource DimText}" Text="{Binding AudioDevice}" Margin="0,4,0,8" />
+                        <Slider Maximum="100" SmallChange="2" LargeChange="5" Value="{Binding Volume}" AutomationProperties.Name="{ui:T 'Volume'}" />
+                        <CheckBox Content="{ui:T 'Mute'}" IsChecked="{Binding Muted}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel><TextBlock DockPanel.Dock="Right" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Text="{Binding Brightness, StringFormat={}{0:0}%}" />
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE706;" Width="30" /><TextBlock Style="{StaticResource Heading}" Margin="0" VerticalAlignment="Center" Text="{ui:T 'Brightness'}" /></DockPanel>
+                        <Slider Maximum="100" SmallChange="2" LargeChange="5" Value="{Binding Brightness}" IsEnabled="{Binding BrightnessSupported}" Margin="0,10,0,0" AutomationProperties.Name="{ui:T 'Brightness'}" />
+                        <ItemsControl ItemsSource="{Binding Monitors}" Focusable="False" Margin="0,8,0,8"><ItemsControl.ItemTemplate><DataTemplate>
+                            <DockPanel Margin="0,3"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Status}" /><TextBlock Style="{StaticResource Body}" Text="{Binding Name}" /></DockPanel>
+                        </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                        <CheckBox Content="{ui:T 'Also change external monitors'}" IsChecked="{ui:Setting ControlExternalMonitors}" />
+                        <TextBlock Style="{StaticResource DimText}" Margin="0,4,60,0" Text="{ui:T 'Needs a monitor with DDC/CI switched on. Some docks and cables block it.'}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" Width="30" /><TextBlock Style="{StaticResource Heading}" Margin="0" VerticalAlignment="Center" Text="{ui:T 'Media'}" /></DockPanel>
+                        <TextBlock Style="{StaticResource Body}" FontWeight="SemiBold" Text="{Binding NowText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,12,0,2" />
+                        <TextBlock Style="{StaticResource DimText}" Text="{Binding NowDetail}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,14,0,16">
+                            <Button Style="{StaticResource IconButton}" Content="&#xEB9E;" Command="{Binding RunCommand}" CommandParameter="SeekBack" IsEnabled="{Binding CanSeek}" ToolTip="{ui:T 'Rewind'}" AutomationProperties.Name="{ui:T 'Rewind'}" />
+                            <Button Style="{StaticResource IconButton}" Content="{Binding PlayGlyph}" Command="{Binding RunCommand}" CommandParameter="PlayPause" IsEnabled="{Binding HasMedia}" Margin="10,0" ToolTip="{ui:T 'Play / pause'}" AutomationProperties.Name="{ui:T 'Play / pause'}" />
+                            <Button Style="{StaticResource IconButton}" Content="&#xEB9D;" Command="{Binding RunCommand}" CommandParameter="SeekForward" IsEnabled="{Binding CanSeek}" ToolTip="{ui:T 'Fast-forward'}" AutomationProperties.Name="{ui:T 'Fast-forward'}" />
+                        </StackPanel>
+                        <DockPanel Margin="0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Seek, StringFormat={}{0:0} s}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Swipe skips'}" /></DockPanel>
+                        <Slider x:Name="Seek" Minimum="5" Maximum="60" TickFrequency="5" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="5" Value="{ui:Setting SeekSeconds}" AutomationProperties.Name="{ui:T 'Swipe skips'}" />
+                        <DockPanel Margin="0,8,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Fast, StringFormat={}{0:0} s}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Fast swipe skips'}" /></DockPanel>
+                        <Slider x:Name="Fast" Minimum="10" Maximum="300" TickFrequency="10" IsSnapToTickEnabled="True" SmallChange="10" LargeChange="10" Value="{ui:Setting FastSeekSeconds}" AutomationProperties.Name="{ui:T 'Fast swipe skips'}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel><TextBlock DockPanel.Dock="Right" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Text="{Binding OpenWindows}" />
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE71D;" Width="30" /><TextBlock Style="{StaticResource Heading}" Margin="0" VerticalAlignment="Center" Text="{ui:T 'Open windows'}" /></DockPanel>
+                        <TextBlock Style="{StaticResource DimText}" Margin="0,8,0,14" Text="{ui:T 'Swipe along the bottom edge to move between them, or tap there with two fingers to choose.'}" />
+                        <Button HorizontalAlignment="Left" Content="{ui:T 'Open the app switcher'}" Command="{Binding RunCommand}" CommandParameter="ShowAllApps" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

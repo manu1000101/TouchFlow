@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\TouchFlow.Core\TouchFlow.Core.csproj" />
+    <PackageReference Include="System.Management" Version="10.0.*" />
+  </ItemGroup>
+</Project>

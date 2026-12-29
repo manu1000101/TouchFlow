@@ -1,0 +1,51 @@
+<Window x:Class="TouchFlow.UI.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:TouchFlow.UI"
+        Title="TouchFlow" Width="1140" Height="760" MinWidth="960" MinHeight="620" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Bg}" FontFamily="{StaticResource UiFont}" UseLayoutRounding="True" Icon="Assets/TouchFlow.ico"
+        TextOptions.TextFormattingMode="Ideal">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" GlassFrameThickness="0,0,0,1" ResizeBorderThickness="6" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Grid x:Name="Frame">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="232" /><ColumnDefinition /></Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Sidebar}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,20,14,16">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,4,0,24">
+                    <Image Source="Assets/Logo.png" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="TouchFlow" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Text}" />
+                        <TextBlock Text="{ui:T 'Your Trackpad. Your Control.'}" FontSize="10.5" Foreground="{DynamicResource Dim}" />
+                    </StackPanel>
+                </StackPanel>
+                <Border DockPanel.Dock="Bottom" CornerRadius="12" Background="{DynamicResource Field}" Padding="12,10">
+                    <StackPanel>
+                        <CheckBox IsChecked="{Binding Enabled}" Content="{ui:T 'Gestures'}" FontWeight="SemiBold" />
+                        <TextBlock Style="{StaticResource DimText}" FontSize="12" Margin="0,4,0,0" Text="{Binding ActiveProfileName, StringFormat={}{0}}" />
+                    </StackPanel>
+                </Border>
+                <ListBox x:Name="Nav" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource NavItem}" SelectionChanged="OnNavigate">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" Width="30" />
+                                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Column="1">
+            <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" Margin="0,38,2,2" Focusable="False">
+                <ContentControl x:Name="Host" Margin="34,2,30,20" Focusable="False">
+                    <ContentControl.RenderTransform><TranslateTransform x:Name="PageSlide" /></ContentControl.RenderTransform>
+                </ContentControl>
+            </ScrollViewer>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="{ui:T 'Minimize'}" AutomationProperties.Name="{ui:T 'Minimize'}" />
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="OnMaximize" ToolTip="{ui:T 'Maximize'}" AutomationProperties.Name="{ui:T 'Maximize'}" />
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE8BB;" Click="OnClose" ToolTip="{ui:T 'Close'}" AutomationProperties.Name="{ui:T 'Close'}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

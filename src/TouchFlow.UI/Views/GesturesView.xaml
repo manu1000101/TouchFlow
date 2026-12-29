@@ -1,0 +1,83 @@
+<UserControl x:Class="TouchFlow.UI.Views.GesturesView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:TouchFlow.UI" xmlns:c="clr-namespace:TouchFlow.UI.Controls">
+    <UserControl.Resources><BooleanToVisibilityConverter x:Key="Vis" /></UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="0,0,0,18">
+            <Button DockPanel.Dock="Right" Content="{ui:T 'Reset to defaults'}" Command="{Binding ResetCommand}" VerticalAlignment="Center" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,12,0">
+                <TextBlock Style="{StaticResource DimText}" Text="{ui:T 'Profile'}" Margin="0,0,10,0" />
+                <ComboBox Width="210" ItemsSource="{Binding Profiles}" SelectedItem="{Binding Profile}" DisplayMemberPath="Name" AutomationProperties.Name="{ui:T 'Profile'}" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource Title}" Text="{ui:T 'Gestures'}" />
+        </DockPanel>
+
+        <Border Style="{StaticResource CardBox}" Visibility="{Binding GesturesOffInProfile, Converter={StaticResource Vis}}" Padding="18,14">
+            <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Gestures are switched off in this profile. You can turn them on under App profiles.'}" />
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="1.05*" /></Grid.ColumnDefinitions>
+            <StackPanel>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'Choose a zone'}" />
+                        <c:TrackpadView x:Name="Pad" Selectable="True" Focusable="True" SelectedZone="{Binding SelectedZone}" MaxHeight="260" HorizontalAlignment="Center" AutomationProperties.Name="{ui:T 'Choose a zone'}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="{Binding ZoneTitle}" />
+                        <CheckBox Content="{ui:T 'Use this zone'}" IsChecked="{Binding ZoneSettings.Enabled, NotifyOnSourceUpdated=True}" Margin="0,0,0,8" />
+                        <DockPanel Margin="0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Size, StringFormat=P0}" />
+                            <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Zone width'}" /></DockPanel>
+                        <Slider x:Name="Size" Minimum="0.08" Maximum="0.3" SmallChange="0.01" LargeChange="0.02" Value="{Binding ZoneSettings.Size, NotifyOnSourceUpdated=True}" AutomationProperties.Name="{ui:T 'Zone width'}" />
+                        <DockPanel Margin="0,8,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Sens, StringFormat={}{0:0.0}×}" />
+                            <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Sensitivity'}" /></DockPanel>
+                        <Slider x:Name="Sens" Minimum="0.5" Maximum="2" SmallChange="0.1" LargeChange="0.2" Value="{Binding ZoneSettings.Sensitivity, NotifyOnSourceUpdated=True}" AutomationProperties.Name="{ui:T 'Sensitivity'}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'What each gesture does'}" />
+                        <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                            <ItemsControl.ItemTemplate><DataTemplate>
+                                <StackPanel Margin="0,4">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="1.25*" /></Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource Body}" Text="{Binding Name}" Margin="0,0,8,0" />
+                                        <ComboBox Grid.Column="1" ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" DisplayMemberPath="Label" AutomationProperties.Name="{Binding Name}" />
+                                    </Grid>
+                                    <Grid Visibility="{Binding IsShortcut, Converter={StaticResource Vis}}" Margin="0,6,0,2">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="1.25*" /></Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource DimText}" Foreground="{DynamicResource Warn}" Margin="0,0,8,0" Text="{ui:T 'Try Ctrl+Shift+Tab'}" Visibility="{Binding ShortcutInvalid, Converter={StaticResource Vis}}" />
+                                        <TextBox Grid.Column="1" Text="{Binding ShortcutText, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{ui:T 'Shortcut keys'}" />
+                                    </Grid>
+                                </StackPanel>
+                            </DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'Recognition, all zones'}" />
+                        <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Gestures start when you'}" Margin="0,0,0,6" />
+                        <ComboBox ItemsSource="{Binding ActivationModes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{ui:Setting Gestures.Activation}" Margin="0,0,0,12" AutomationProperties.Name="{ui:T 'Gestures start when you'}" />
+                        <DockPanel Margin="0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Dist, StringFormat={}{0:0} mm}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Swipe distance'}" /></DockPanel>
+                        <Slider x:Name="Dist" Minimum="4" Maximum="20" SmallChange="1" LargeChange="2" Value="{ui:Setting Gestures.SwipeDistanceMm}" AutomationProperties.Name="{ui:T 'Swipe distance'}" />
+                        <DockPanel Margin="0,8,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Fast, StringFormat={}{0:0} mm/s}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Fast swipe speed'}" /></DockPanel>
+                        <Slider x:Name="Fast" Minimum="100" Maximum="500" SmallChange="10" LargeChange="20" Value="{ui:Setting Gestures.FastSwipeSpeed}" AutomationProperties.Name="{ui:T 'Fast swipe speed'}" />
+                        <DockPanel Margin="0,8,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Press, StringFormat={}{0:0} ms}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Long press time'}" /></DockPanel>
+                        <Slider x:Name="Press" Minimum="400" Maximum="1500" SmallChange="50" LargeChange="100" TickFrequency="50" IsSnapToTickEnabled="True" Value="{ui:Setting Gestures.LongPressMs}" AutomationProperties.Name="{ui:T 'Long press time'}" />
+                        <DockPanel Margin="0,8,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Tap, StringFormat={}{0:0} ms}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Longest tap'}" /></DockPanel>
+                        <Slider x:Name="Tap" Minimum="120" Maximum="400" SmallChange="10" LargeChange="20" TickFrequency="10" IsSnapToTickEnabled="True" Value="{ui:Setting Gestures.TapMaxMs}" AutomationProperties.Name="{ui:T 'Longest tap'}" />
+                        <DockPanel Margin="0,8,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Cool, StringFormat={}{0:0} ms}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Pause between gestures'}" /></DockPanel>
+                        <Slider x:Name="Cool" Minimum="0" Maximum="1000" SmallChange="50" LargeChange="100" TickFrequency="50" IsSnapToTickEnabled="True" Value="{ui:Setting Gestures.CooldownMs}" AutomationProperties.Name="{ui:T 'Pause between gestures'}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

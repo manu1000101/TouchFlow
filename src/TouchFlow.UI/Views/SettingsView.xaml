@@ -1,0 +1,49 @@
+<UserControl x:Class="TouchFlow.UI.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:TouchFlow.UI">
+    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+        <TextBlock Style="{StaticResource Title}" Text="{ui:T 'Settings'}" Margin="0,0,0,18" Width="760" />
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'General'}" />
+                <CheckBox Content="{ui:T 'Start with Windows'}" IsChecked="{Binding LaunchAtStartup}" Margin="0,4" />
+                <CheckBox Content="{ui:T 'Keep running in the system tray when this window closes'}" IsChecked="{ui:Setting MinimizeToTray}" Margin="0,4" />
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="240" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="46" /><RowDefinition Height="46" /></Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Language'}" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{ui:Setting Language}" AutomationProperties.Name="{ui:T 'Language'}" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource Body}" Text="{ui:T 'Theme'}" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Themes}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{ui:Setting Theme}" AutomationProperties.Name="{ui:T 'Theme'}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'Feedback'}" />
+                <CheckBox Content="{ui:T 'Show a small indicator on screen'}" IsChecked="{ui:Setting VisualFeedback}" Margin="0,4" />
+                <CheckBox Content="{ui:T 'Play a soft click'}" IsChecked="{ui:Setting GestureSounds}" Margin="0,4" />
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="240" /></Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Position'}" />
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Positions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{ui:Setting OverlayPosition}" AutomationProperties.Name="{ui:T 'Position'}" />
+                </Grid>
+                <DockPanel Margin="0,12,0,4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource DimText}" Text="{Binding Value, ElementName=Ms, StringFormat={}{0:0} ms}" /><TextBlock Style="{StaticResource Body}" Text="{ui:T 'Stays visible for'}" /></DockPanel>
+                <Slider x:Name="Ms" Minimum="500" Maximum="4000" TickFrequency="100" IsSnapToTickEnabled="True" SmallChange="100" LargeChange="500" Value="{ui:Setting OverlayMs}" AutomationProperties.Name="{ui:T 'Stays visible for'}" />
+                <Button HorizontalAlignment="Left" Margin="0,12,0,0" Content="{ui:T 'Preview'}" Command="{Binding PreviewOverlayCommand}" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'Keyboard'}" />
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="240" /></Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource Body}" Text="{ui:T 'Turn TouchFlow on or off'}" />
+                    <TextBox Grid.Column="1" Text="{ui:Setting ToggleHotkey}" AutomationProperties.Name="{ui:T 'Turn TouchFlow on or off'}" />
+                </Grid>
+                <TextBlock Style="{StaticResource DimText}" Foreground="{DynamicResource Warn}" HorizontalAlignment="Right" Text="{Binding HotkeyMessage}" Margin="0,6,0,0" />
+                <CheckBox Content="{ui:T 'Control everything from the keyboard too'}" IsChecked="{ui:Setting FallbackHotkeys}" Margin="0,8,0,4" />
+                <TextBlock Style="{StaticResource DimText}" Text="{Binding FallbackList}" LineHeight="21" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

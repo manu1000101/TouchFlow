@@ -1,0 +1,50 @@
+<UserControl x:Class="TouchFlow.UI.Views.ProfilesView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:TouchFlow.UI">
+    <UserControl.Resources><BooleanToVisibilityConverter x:Key="Vis" /></UserControl.Resources>
+    <StackPanel>
+        <TextBlock Style="{StaticResource Title}" Text="{ui:T 'App profiles'}" />
+        <TextBlock Style="{StaticResource DimText}" Margin="0,4,0,18" Text="{ui:T 'The profile switches by itself when you change apps. Apps without a profile use Everyday.'}" />
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="250" /><ColumnDefinition Width="16" /><ColumnDefinition /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource CardBox}" Padding="12">
+                <StackPanel>
+                    <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected}" DisplayMemberPath="Name" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource NavItem}" AutomationProperties.Name="{ui:T 'App profiles'}" />
+                    <Button Content="{ui:T 'New profile'}" Command="{Binding AddCommand}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource DimText}" Text="{ui:T 'Name'}" Margin="0,0,0,6" />
+                    <TextBox Text="{Binding Name}" IsEnabled="{Binding CanEditApps}" AutomationProperties.Name="{ui:T 'Name'}" />
+                    <CheckBox Content="{ui:T 'Use gestures in these apps'}" IsChecked="{Binding GesturesEnabled}" IsEnabled="{Binding CanEditApps}" Margin="0,16,0,8" />
+                    <StackPanel Visibility="{Binding CanEditApps, Converter={StaticResource Vis}}">
+                        <TextBlock Style="{StaticResource Heading}" Text="{ui:T 'Apps'}" Margin="0,14,0,8" />
+                        <TextBlock Style="{StaticResource DimText}" Text="{ui:T 'No apps yet. Add one below and this profile takes over whenever it is active.'}" Visibility="{Binding HasNoApps, Converter={StaticResource Vis}}" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding Apps}" Focusable="False">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate><DataTemplate>
+                                <Border CornerRadius="10" Background="{DynamicResource Field}" Margin="0,0,8,8" Padding="12,4,4,4">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Body}" Text="{Binding}" Margin="0,0,6,0" />
+                                        <Button Style="{StaticResource IconButton}" Width="26" Height="26" FontSize="9" Content="&#xE8BB;" BorderBrush="Transparent" Background="Transparent" ToolTip="{ui:T 'Remove'}" AutomationProperties.Name="{ui:T 'Remove'}"
+                                                Command="{Binding DataContext.RemoveAppCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource DimText}" Text="{ui:T 'Add a running app'}" Margin="0,0,12,0" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding RunningApps}" SelectedItem="{Binding AppToAdd}" AutomationProperties.Name="{ui:T 'Add a running app'}" />
+                            <Button Grid.Column="2" Content="{ui:T 'Browse…'}" Command="{Binding BrowseCommand}" Margin="10,0,0,0" />
+                        </Grid>
+                    </StackPanel>
+                    <DockPanel Margin="0,24,0,0" LastChildFill="False">
+                        <Button Style="{StaticResource Primary}" Content="{ui:T 'Edit gestures'}" Command="{Binding EditGesturesCommand}" />
+                        <Button DockPanel.Dock="Right" Content="{ui:T 'Delete profile'}" Command="{Binding DeleteCommand}" Visibility="{Binding CanEditApps, Converter={StaticResource Vis}}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>
